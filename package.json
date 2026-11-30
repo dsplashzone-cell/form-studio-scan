@@ -4,6 +4,7 @@
   "description": "Body measurements from a front and a side picture, worked out on the device. Nothing is uploaded.",
   "type": "module",
   "main": "src/scan.js",
+  "types": "scan.d.ts",
   "exports": {
     ".": "./src/scan.js"
   },
