@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>form-studio-scan demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --floor: #17171a; --card: #212125; --line: #35353b; --chalk: #f4f1e8; --dim: #b3b0a6; --signal: #dcf24f; --bad: #ff8f7a; --warn: #ffd166; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--floor); color: var(--chalk); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; }
+  p { margin: 0 0 12px; max-width: 70ch; }
+  .dim { color: var(--dim); }
+  .brand { color: var(--signal); font-weight: 700; letter-spacing: .06em; font-size: 14px; }
+  .note { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card); max-width: 70ch; }
+  ol.prep { margin: 0 0 12px; padding-left: 22px; max-width: 70ch; }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .view { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .view h3 { margin: 0 0 8px; font-size: 16px; }
+  .view canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #141416; }
+  .view input[type=file] { width: 100%; margin-top: 10px; color: var(--dim); }
+  .issues { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+  .issues li { padding: 6px 8px; border-radius: 8px; margin-top: 6px; }
+  .issues .block { background: rgba(255, 143, 122, .14); color: var(--bad); }
+  .issues .warn { background: rgba(255, 209, 102, .12); color: var(--warn); }
+  .issues .good { background: rgba(220, 242, 79, .1); color: var(--signal); }
+  label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type=number] { width: 140px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #141416; color: var(--chalk); font: inherit; }
+  button { font: inherit; font-weight: 700; border-radius: 999px; border: 1px solid var(--line); padding: 10px 18px; cursor: pointer; background: transparent; color: var(--chalk); }
+  button.primary { background: var(--signal); color: #17171a; border-color: var(--signal); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; max-width: 520px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  code.scan { display: inline-block; padding: 8px 12px; border-radius: 10px; background: #141416; border: 1px solid var(--line); font-size: 18px; letter-spacing: .04em; color: var(--signal); }
+  #error { color: var(--bad); min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">FORM / STUDIO</div>
+  <h1>Measure a body from two pictures</h1>
+  <p class="dim">A demo of form-studio-scan. Everything on this page runs in your browser. No picture leaves your device, and this page loads nothing from the internet.</p>
+  <p class="note"><strong>Early software.</strong> It has been checked on drawn outlines only, not yet on real people. Treat every number as a starting point and confirm with a tape before anything is cut.</p>
+
+  <h2>1. Take the pictures</h2>
+  <ol class="prep">
+    <li>Stand in front of a plain wall, in fitted clothing that contrasts with it.</li>
+    <li>Keep the phone upright, at about waist height, far enough back to show your whole body with space above and below.</li>
+    <li>Front view: arms straight and a little away from your sides, feet shoulder-width apart.</li>
+    <li>Side view: a full quarter turn, arms down at your sides.</li>
+  </ol>
+
+  <div class="views" id="views"></div>
+
+  <h2>2. Add your height</h2>
+  <div class="row">
+    <div>
+      <label class="field" for="height">Height in centimetres</label>
+      <input id="height" type="number" inputmode="decimal" min="130" max="215" step="0.5" placeholder="168">
+    </div>
+    <button class="primary" id="measure" type="button">Measure</button>
+    <button id="drawn" type="button">Try it with a drawn figure</button>
+    <button id="clear" type="button">Clear</button>
+  </div>
+  <p id="error" role="alert"></p>
+
+  <h2>3. Measurements</h2>
+  <div id="results" aria-live="polite"><p class="dim">Nothing measured yet.</p></div>
+</main>
+<script src="../dist/form-studio-scan.global.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
