@@ -1,0 +1,33 @@
+{
+  "name": "form-studio-scan",
+  "version": "0.1.0",
+  "description": "Body measurements from a front and a side picture, worked out on the device. Nothing is uploaded.",
+  "type": "module",
+  "main": "src/scan.js",
+  "exports": {
+    ".": "./src/scan.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "body-measurement",
+    "made-to-measure",
+    "fashion",
+    "sewing",
+    "privacy",
+    "on-device"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
