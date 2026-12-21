@@ -1,9 +1,11 @@
 export type View = "front" | "side" | "back" | "side2";
 
+
 export interface Issue {
   level: "block" | "note";
   text: string;
 }
+
 
 export interface Reading {
   view: View;
@@ -15,6 +17,7 @@ export interface Reading {
   lv?: unknown;
 }
 
+
 export interface Measurement {
   k: string;
   label: string;
@@ -22,6 +25,7 @@ export interface Measurement {
   min: number;
   max: number;
 }
+
 
 export interface MeasurementValues {
   height: number;
@@ -35,11 +39,23 @@ export interface MeasurementValues {
   [key: string]: number | undefined;
 }
 
+
+export interface PatternExport {
+  format: string;
+  units: "mm" | "cm";
+  measurements: Record<string, number>;
+  included: string[];
+  limitations: string[];
+  vit?: string;
+}
+
+
 export interface MeasureResult {
   values: MeasurementValues;
   notes: string[];
   views: number;
 }
+
 
 export interface QuickResult {
   found: boolean;
@@ -51,6 +67,7 @@ export interface QuickResult {
   armsOk?: boolean;
   legsApart?: boolean;
 }
+
 
 export interface Scan {
   figure(view: View, values?: Record<string, number>): Uint8ClampedArray[];
@@ -65,11 +82,13 @@ export interface Scan {
   chime(kind: "done" | "note"): boolean;
   encode(values: MeasurementValues): string;
   decode(code: string): MeasurementValues | null;
+  toPatternExport(values: MeasurementValues, target: "freesewing" | "seamly2d"): PatternExport;
   ell(a: number, b: number): number;
   G_TOP: number;
   G_H: number;
   WORK_H: number;
 }
+
 
 export const Scan: Scan;
 export const MEAS: Measurement[];
