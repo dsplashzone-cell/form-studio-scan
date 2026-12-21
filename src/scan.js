@@ -448,12 +448,55 @@ const Scan = (() => {
     CODE_KEYS.forEach((k, i) => { const n = parseInt(body.slice(i * 2, i * 2 + 2), 36) / 2, d = MEAS_BY[k]; if (n >= d.min && n <= d.max) values[k] = n; });
     return values.height ? values : null;
   }
+  // Convert centimetre readings to the measurement names used by pattern tools.
+  // FreeSewing examples use millimetres; Seamly2D .vit files use centimetres.
+  function toPatternExport(values, target) {
+    const source = values || {};
+    const numeric = (key) => Number.isFinite(Number(source[key])) && Number(source[key]) > 0 ? Number(source[key]) : undefined;
+    const rows = target === 'freesewing'
+      ? [
+          ['bust', 'chest', 'Bust / chest circumference'],
+          ['underbust', 'underbust', 'Underbust circumference'],
+          ['waist', 'waist', 'Waist circumference'],
+          ['hips', 'hips', 'Hips circumference'],
+          ['shoulder', 'shoulderToShoulder', 'Shoulder tip to shoulder tip'],
+          ['inseam', 'inseam', 'Crotch to floor along the inside leg'],
+        ]
+      : target === 'seamly2d'
+        ? [
+            ['height', 'height', 'Standing height'],
+            ['bust', 'bust_circ', 'Bust circumference'],
+            ['underbust', 'lowbust_circ', 'Low-bust circumference'],
+            ['waist', 'waist_circ', 'Waist circumference'],
+            ['hips', 'hip_circ', 'Hip circumference'],
+            ['shoulder', 'width_shoulder', 'Shoulder tip to shoulder tip'],
+            ['backLength', 'neck_back_to_waist_b', 'Neck back to waist back'],
+            ['inseam', 'leg_crotch_to_floor', 'Crotch to floor along the inside leg'],
+          ]
+        : null;
+    if (!rows) throw new Error("Choose 'freesewing' or 'seamly2d'.");
+    const measurements = {};
+    const included = [];
+    for (const [from, to, label] of rows) {
+      const value = numeric(from);
+      if (value === undefined) continue;
+      measurements[to] = target === 'freesewing' ? Math.round(value * 10) : Math.round(value * 2) / 2;
+      included.push(label);
+    }
+    const limitations = target === 'freesewing'
+      ? ['FORM / STUDIO back length is measured from the base of the neck; FreeSewing HPS-to-waist measurements start at a different landmark, so back length is omitted.', 'Height is not a standard FreeSewing pattern measurement and is omitted.', 'Chest and hip level conventions can differ by pattern; review the destination pattern requirements before drafting.']
+      : ['Only measurements that were read are included. Confirm the values with a tape before cutting fabric.'];
+    if (target === 'freesewing') return { format: 'FreeSewing measurement values', units: 'mm', measurements, included, limitations };
+    const entries = Object.entries(measurements).map(([key, value]) => `    <m name="${key}" value="${value}"/>`).join('\n');
+    const vit = `<?xml version="1.0" encoding="UTF-8"?>\n<vit>\n  <version>0.5.2</version>\n  <read-only>false</read-only>\n  <notes>Generated from a FORM / STUDIO scan. Confirm each value with a tape before cutting.</notes>\n  <unit>cm</unit>\n  <pm_system>998</pm_system>\n  <body-measurements>\n${entries}\n  </body-measurements>\n</vit>\n`;
+    return { format: 'Seamly2D measurement file', units: 'cm', measurements, included, limitations, vit };
+  }
   // A reading from raw RGBA pixels (a Uint8ClampedArray of W * H * 4 values), for tests and for runtimes without a canvas.
   // Pictures are expected upright and about WORK_H pixels tall. Nothing is kept but the row outline.
   function readPixels(pixels, W, H, view) {
     return analyse({ cv: null, ctx: { getImageData: () => ({ data: pixels }) }, W, H }, view, false);
   }
-  return { figure, paintGuide, read, readFrame, readPixels, quick, measure, dispose, unlockAudio, chime, encode, decode, ell, G_TOP, G_H, WORK_H };
+  return { figure, paintGuide, read, readFrame, readPixels, quick, measure, dispose, unlockAudio, chime, encode, decode, toPatternExport, ell, G_TOP, G_H, WORK_H };
 })();
 
 export { Scan, MEAS, MEAS_BY, curveThrough };
