@@ -12,6 +12,8 @@ Body measurements from a front and a side picture, worked out on the person's ow
 
 Live demo: https://dsplashzone-cell.github.io/form-studio-scan/demo/
 
+Live camera guide: https://dsplashzone-cell.github.io/form-studio-scan/demo/live.html
+
 Open `demo/index.html` in a browser, or run a local server:
 
 ```
@@ -19,6 +21,8 @@ npm run demo
 ```
 
 then go to `http://127.0.0.1:8080/demo/`. The **Try it with a drawn figure** button runs the whole engine without a photograph of anyone.
+
+The [live camera guide](demo/live.html) checks framing and pose stability before enabling each capture. Camera frames stay in the browser and are not saved. The guide cannot establish measurement accuracy; confirm results with a tape.
 
 ## Use it
 
@@ -54,6 +58,8 @@ import { Scan, MEAS } from './src/scan.js';
 | `Scan.measure(readings, heightCm)` | Turns a front and a side reading into measurements. A back and a second side reading are averaged in when given. |
 | `Scan.paintGuide(canvas, view, options)` | Draws the pose outline for a person to match. |
 | `Scan.encode(values)` / `Scan.decode(code)` | A short checksum-protected code that carries the numbers, and only the numbers, to another page. |
+| `Scan.toPatternExport(values, 'freesewing')` | Maps available values to FreeSewing measurement names and millimetres. |
+| `Scan.toPatternExport(values, 'seamly2d')` | Maps available values to Seamly2D names and returns a `.vit` file string in centimetres. |
 | `Scan.dispose(readings)` | Clears previews from memory. |
 | `MEAS` | The nine measurements FORM / STUDIO uses, with labels, how-to text and accepted ranges. |
 
@@ -96,7 +102,11 @@ Read these figures with care:
 - **Back length is the weakest measurement.** It depends on finding the waist, and on a body with no clear narrowest point the engine falls back to a usual waist height and adds a note asking for a tape check.
 - **Arm length is not measured** from a standing scan.
 
-Comparing the engine with tape measurements of real, consenting people is the most useful help this project can get. See `docs/starter-tasks.md`.
+Comparing the engine with tape measurements of real, consenting people is the most useful help this project can get. See `docs/starter-tasks.md` and the consent-first protocol in `docs/real-measurement-validation.md`. No real-person accuracy results are claimed yet.
+
+## Pattern-tool exports
+
+The demo downloads FreeSewing-ready measurement values in millimetres and a Seamly2D `.vit` file in centimetres. These are name mappings, not a direct connection to either account. Some pattern measurements use different landmarks, so review the warnings and destination pattern requirements before drafting. See `docs/pattern-tool-mapping.md`.
 
 ## Privacy
 
@@ -122,6 +132,8 @@ npm test        # 48 automated checks on drawn outlines
 npm run build   # rebuilds dist/form-studio-scan.global.js from src/scan.js
 npm run demo    # serves the demo on this computer
 ```
+
+The camera page needs HTTPS or localhost and your permission to use the camera. The picture upload page and drawn figure do not need a camera.
 
 See `CONTRIBUTING.md` before you send a change.
 
