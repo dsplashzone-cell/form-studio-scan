@@ -80,6 +80,21 @@
     }
     box.append(el('p', { textContent: 'Scan code, to carry these numbers into a FORM / STUDIO fit profile:' }));
     box.append(el('code', { className: 'scan', id: 'code', textContent: Scan.encode(out.values) }));
+    const exports = el('div', { className: 'row' });
+    const download = (name, content, type) => {
+      const url = URL.createObjectURL(new Blob([content], { type }));
+      const a = el('a', { href: url, download: name });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    const fs = Scan.toPatternExport(out.values, 'freesewing');
+    const seamly = Scan.toPatternExport(out.values, 'seamly2d');
+    const fsButton = el('button', { type: 'button', textContent: 'Download FreeSewing values (JSON)' });
+    fsButton.addEventListener('click', () => download('form-studio-freesewing-measurements.json', JSON.stringify({ units: 'metric', measurements: fs.measurements }, null, 2), 'application/json'));
+    const seamlyButton = el('button', { type: 'button', textContent: 'Download Seamly2D measurements (.vit)' });
+    seamlyButton.addEventListener('click', () => download('form-studio-seamly-measurements.vit', seamly.vit, 'application/xml'));
+    exports.append(fsButton, seamlyButton);
+    box.append(exports, el('p', { className: 'dim', textContent: 'FreeSewing values are in millimetres; Seamly2D values are in centimetres. Review pattern-specific measurement requirements and confirm with a tape before cutting.' }));
   }
 
   // A drawn body in the guide pose, so anyone can try the engine without a photograph of a person.

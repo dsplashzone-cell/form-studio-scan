@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live camera guide · form-studio-scan</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --floor:#17171a; --card:#212125; --line:#35353b; --chalk:#f4f1e8; --dim:#b3b0a6; --signal:#dcf24f; --bad:#ff8f7a; --good:#64d685; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--floor); color:var(--chalk); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:780px; margin:auto; padding:24px 18px 56px; }
+  .brand { color:var(--signal); font-weight:700; letter-spacing:.06em; font-size:14px; }
+  h1 { font-size:30px; line-height:1.2; margin:5px 0 10px; }
+  h2 { font-size:20px; margin:24px 0 8px; }
+  p { max-width:70ch; }
+  a { color:var(--signal); }
+  .notice { padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  .stage { position:relative; width:min(100%, 420px); aspect-ratio:3/4; margin:14px auto; background:#080809; overflow:hidden; border-radius:16px; }
+  video,.guide { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .guide { pointer-events:none; }
+  .status { min-height:3em; max-width:60ch; margin:10px 0; }
+  .status.good { color:var(--good); } .status.bad { color:var(--bad); }
+  button,input { font:inherit; }
+  button { border:1px solid var(--line); border-radius:999px; padding:10px 16px; background:transparent; color:var(--chalk); font-weight:700; cursor:pointer; }
+  button.primary { background:var(--signal); color:#17171a; border-color:var(--signal); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button:focus-visible,input:focus-visible { outline:3px solid var(--signal); outline-offset:2px; }
+  input[type=number] { width:130px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#141416; color:var(--chalk); }
+  .row { display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+  label { display:block; font-weight:600; margin-bottom:5px; }
+  ul { padding-left:22px; }
+  table { border-collapse:collapse; width:100%; max-width:520px; margin-top:14px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+  .dim { color:var(--dim); }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">FORM / STUDIO</div>
+  <h1>Live camera guide</h1>
+  <p class="notice"><strong>Private by design.</strong> The camera is read only in this browser tab. No video or picture is uploaded or saved. This early measuring tool has not been checked against tape measurements on people; confirm every number with a tape before cutting fabric.</p>
+  <p>Use an upright phone, a plain wall and fitted clothing. Stand far enough back to show your full body, with space above your head and below your feet. The guide checks framing and pose; it cannot guarantee an accurate measurement.</p>
+  <div class="row">
+    <button class="primary" id="start" type="button">Start camera</button>
+    <button id="stop" type="button" disabled>Stop camera</button>
+  </div>
+  <h2 id="view-title">Front view</h2>
+  <div class="stage"><video id="video" playsinline muted></video><canvas id="guide" class="guide" width="300" height="400" aria-hidden="true"></canvas></div>
+  <p id="status" class="status" role="status" aria-live="polite">Start the camera to see the front pose guide.</p>
+  <div class="row"><button id="capture" type="button" disabled>Capture front view</button></div>
+  <section id="height-wrap" hidden>
+    <h2>Your height</h2>
+    <div class="row"><div><label for="height">Height in centimetres</label><input id="height" type="number" min="130" max="215" step="0.5" inputmode="decimal"></div><button class="primary" id="measure" type="button">Show measurements</button></div>
+  </section>
+  <section id="results" aria-live="polite"></section>
+  <p class="dim"><a href="index.html">Use picture uploads or a drawn figure instead</a></p>
+</main>
+<script src="../dist/form-studio-scan.global.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
