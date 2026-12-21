@@ -1,0 +1,45 @@
+name: Camera silhouette report
+description: Describe a camera framing or outline problem without sharing an image
+title: "Camera silhouette: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please do not attach photos, video, names, or other identifying information. A short description is enough; the scanner is experimental and runs on your device.
+  - type: dropdown
+    id: view
+    attributes:
+      label: Which view was affected?
+      options:
+        - Front
+        - Side
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: For example, Firefox 132 on Android
+    validations:
+      required: true
+  - type: dropdown
+    id: lighting
+    attributes:
+      label: Wall and lighting
+      options:
+        - Plain wall, even light
+        - Plain wall, uneven light
+        - Patterned or textured wall
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What happened?
+      description: Include the on-screen message and whether the outline was missing, too large, too small, or unstable.
+      placeholder: Describe the steps and result. Please do not attach an image.
+    validations:
+      required: true
